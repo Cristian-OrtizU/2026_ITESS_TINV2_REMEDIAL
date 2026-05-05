@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="jakarta.faces.core">
+<h:head>
+    <title>Expediente del Cadete</title>
+    <h:outputStylesheet name="css/space-theme.css" />
+    <style>
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        .stat-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(0,242,254,0.3); padding: 20px; border-radius: 15px; text-align: center; }
+        .stat-value { font-size: 2rem; color: #00f2fe; font-weight: bold; display: block; }
+        .stat-label { font-size: 0.8rem; opacity: 0.7; text-transform: uppercase; letter-spacing: 2px; }
+    </style>
+</h:head>
+<h:body styleClass="dashboard-container">
+    <h:form id="progresoForm">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px;">
+            <div>
+                <h1 style="margin:0;">EXPEDIENTE DE <span style="color:#00f2fe">MISIONES</span></h1>
+                <p style="margin:0; opacity: 0.6;">Cadete: #{progresoBean.usuarioActual.username}</p>
+            </div>
+            <p:commandButton value="VOLVER A LA CABINA" action="dashboard?faces-redirect=true" icon="pi pi-arrow-left" 
+                             styleClass="btn-blue" style="background: rgba(0,242,254,0.1); border: 1px solid #00f2fe;"/>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-label">Nivel de Rango</span>
+                <span class="stat-value">#{progresoBean.usuarioActual.nivelActual}</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Total Intentos</span>
+                <span class="stat-value">#{progresoBean.progresoGeneral.totalIntentos}</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Aciertos Totales</span>
+                <span class="stat-value">#{progresoBean.progresoGeneral.totalAciertos}</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Efectividad</span>
+                <span class="stat-value">#{progresoBean.progresoGeneral.porcentaje}%</span>
+            </div>
+        </div>
+
+        <div class="glass-card">
+            <h3 style="margin-top:0; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;">REGISTRO RECIENTE DE TELEMETRÍA</h3>
+            <p:dataTable value="#{progresoBean.historialReciente}" var="res" 
+                         styleClass="custom-table" emptyMessage="No hay misiones registradas aún.">
+                
+                <p:column headerText="OPERACIÓN" style="text-align: center;">
+                    <h:outputText value="#{res.numeroA} + #{res.numeroB}" rendered="#{progresoBean.usuarioActual.nivelActual == 1}"/>
+                    <h:outputText value="#{res.numeroA} - #{res.numeroB}" rendered="#{progresoBean.usuarioActual.nivelActual == 2}"/>
+                    <h:outputText value="#{res.numeroA} x #{res.numeroB}" rendered="#{progresoBean.usuarioActual.nivelActual >= 3}"/>
+                </p:column>
+
+                <p:column headerText="TU RESPUESTA" style="text-align: center;">
+                    <h:outputText value="#{res.respuestaUsuario}" />
+                </p:column>
+
+                <p:column headerText="ESTADO" style="text-align: center;">
+                    <h:outputText value="EXITOSO" style="color: #00ff88; font-weight: bold;" rendered="#{res.correcto}" />
+                    <h:outputText value="FALLIDO" style="color: #ff512f; font-weight: bold;" rendered="#{!res.correcto}" />
+                </p:column>
+            </p:dataTable>
+        </div>
+    </h:form>
+</h:body>
+</html>

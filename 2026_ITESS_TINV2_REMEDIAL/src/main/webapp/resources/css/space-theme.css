@@ -1,0 +1,119 @@
+/* =========================================
+   TEMA ESPACIAL - GLOBAL
+========================================= */
+body {
+    background: radial-gradient(circle at center, #1b2735 0%, #090a0f 100%);
+    font-family: 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    margin: 0;
+    color: white;
+}
+
+/* =========================================
+   LOGIN Y REGISTRO
+========================================= */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.auth-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px; 
+    padding: 40px; 
+    width: 350px; 
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.auth-input .ui-inputfield { 
+    width: 100%; 
+    padding: 12px !important; 
+    margin-bottom: 20px; 
+    background: rgba(0,0,0,0.3) !important; 
+    color: white !important; 
+    border-radius: 10px !important; 
+    border: 1px solid rgba(255,255,255,0.2) !important; 
+}
+
+.auth-input .ui-inputfield:focus { 
+    border: 1px solid #00d2ff !important; 
+    box-shadow: 0 0 10px rgba(0, 210, 255, 0.3) !important; 
+}
+
+/* =========================================
+   DASHBOARD (JUEGO)
+========================================= */
+.dashboard-container {
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.03) !important;
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 25px !important;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5) !important;
+    padding: 40px;
+    transition: all 0.4s ease;
+}
+
+.math-text {
+    font-size: 4.5rem;
+    color: #00f2fe;
+    font-weight: 900;
+    margin: 20px 0;
+    text-shadow: 0 0 15px rgba(0, 242, 254, 0.6), 0 0 30px rgba(0, 242, 254, 0.2);
+}
+
+.level-badge {
+    background: linear-gradient(45deg, #f09819, #ff512f);
+    color: white;
+    padding: 10px 30px;
+    border-radius: 50px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    box-shadow: 0 0 20px rgba(240, 152, 25, 0.4);
+}
+
+.game-input .ui-inputfield {
+    background: rgba(0,0,0,0.5) !important;
+    color: #fff !important;
+    font-size: 2.5rem !important;
+    text-align: center !important;
+    border: 2px solid rgba(0, 242, 254, 0.3) !important;
+    border-radius: 15px !important;
+    width: 100%;
+}
+
+/* =========================================
+   BOTONES
+========================================= */
+.btn-blue { 
+    background: linear-gradient(45deg, #00d2ff, #3a7bd5) !important; 
+    border: none !important; color: white !important; padding: 12px !important; 
+    border-radius: 10px !important; font-weight: bold !important; transition: 0.3s !important; 
+}
+.btn-blue:hover { transform: translateY(-2px); box-shadow: 0 0 20px rgba(0, 210, 255, 0.6) !important; }
+
+.btn-orange { 
+    background: linear-gradient(45deg, #f09819, #edde5d) !important; 
+    border: none !important; color: black !important; padding: 12px !important; 
+    border-radius: 10px !important; font-weight: bold !important; transition: 0.3s !important; 
+}
+.btn-orange:hover { transform: translateY(-2px); box-shadow: 0 0 20px rgba(240, 152, 25, 0.6) !important; }
+
+.btn-action {
+    background: linear-gradient(45deg, #00f2fe, #4facfe) !important;
+    border: none !important; color: #000 !important; font-weight: 800 !important;
+    font-size: 1.3rem !important; border-radius: 15px !important;
+    box-shadow: 0 0 15px rgba(0, 242, 254, 0.5) !important;
+}
+.btn-action:hover { transform: scale(1.03) translateY(-3px); box-shadow: 0 0 25px rgba(0, 242, 254, 0.8) !important; }

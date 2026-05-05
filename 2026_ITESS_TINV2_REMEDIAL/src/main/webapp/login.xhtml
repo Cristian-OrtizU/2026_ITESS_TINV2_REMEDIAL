@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:p="http://primefaces.org/ui">
+<h:head>
+    <title>Portal de Acceso</title>
+    <h:outputStylesheet name="css/space-theme.css" />
+</h:head>
+<h:body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <i class="pi pi-user" style="font-size: 4rem; color: #00d2ff; margin-bottom: 10px;"></i>
+            <h2 style="margin-top: 0;">Portal de Acceso</h2>
+            
+            <h:form styleClass="auth-input">
+                <p:messages id="msgs" showDetail="true" closable="true"><p:autoUpdate/></p:messages>
+
+<p:inputText placeholder="Usuario" value="#{loginBean.usuario}" required="true" />
+<p:password placeholder="Contraseña" value="#{loginBean.contrasena}" required="true" />
+
+<p:commandButton value="INICIAR MISIÓN" action="#{loginBean.iniciarSesion}" 
+                 update="msgs" styleClass="btn-blue" style="width: 100%; margin-top:10px;" />
+
+<p:commandButton value="¿ERES NUEVO? REGÍSTRATE" action="registro?faces-redirect=true" 
+                 immediate="true" styleClass="btn-orange" style="width: 100%; margin-top:10px;" />
+                    
+                <p style="margin-top: 20px; color: #aaa; font-size: 0.9rem;">
+                    ¿No tienes credenciales? <br/>
+                    <h:commandLink value="Regístrate en la Academia" action="registro?faces-redirect=true" style="color: #00d2ff; text-decoration: none; font-weight: bold;"/>
+                </p>
+            </h:form>
+        </div>
+    </div>
+</h:body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="jakarta.faces.core">
+<h:head>
+    <title>Misión Espacial - Matemáticas</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <h:outputStylesheet name="css/space-theme.css" />
+
+    <script>
+        function evaluarRespuesta(xhr, status, args) {
+            if (args.esCorrecto) {
+                Swal.fire({
+                    title: '¡SISTEMA ACTUALIZADO!', text: '+100 Puntos de Energía', icon: 'success',
+                    background: '#090a0f', color: '#fff', confirmButtonColor: '#00f2fe', timer: 1500
+                }).then(() => MathJax.typeset());
+            } else {
+                Swal.fire({
+                    title: 'ERROR DE CÁLCULO', text: 'Reajustando trayectoria...', icon: 'error',
+                    background: '#090a0f', color: '#fff', confirmButtonColor: '#ff512f'
+                });
+            }
+        }
+    </script>
+</h:head>
+<h:body styleClass="dashboard-container">
+    <h:form id="gameForm">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 50px;">
+            <div>
+                <h1 style="margin:0; font-size: 2.5rem; letter-spacing: -1px;">SISTEMA <span style="color:#00f2fe">MATEMÁTICO</span></h1>
+                <p style="margin:0; opacity: 0.6;">Protocolo de entrenamiento activo</p>
+            </div>
+            <p:commandButton value="CERRAR SESIÓN" action="login?faces-redirect=true" 
+                             style="background:transparent; border:1px solid rgba(255,255,255,0.2); color:white; border-radius:10px;"/>
+            <p:commandButton value="VER EXPEDIENTE" action="progreso?faces-redirect=true" styleClass="btn-action" style="margin-right:10px;"/>
+        </div>
+
+        <div class="ui-g">
+            <div class="ui-g-12 ui-md-8">
+                <div class="glass-card" style="text-align: center;">
+                    <h:outputText id="nivelBadge" value="MISIÓN: NIVEL #{juegoBean.nivelActual}" styleClass="level-badge" />
+                    
+                    <div class="math-text">
+                        <h:outputText id="ejercicio" value="\[ #{juegoBean.ecuacionVisual} \]" escape="false"/>
+                    </div>
+                    
+                    <div style="max-width: 350px; margin: 0 auto;">
+                        <p:inputNumber id="txtRespuesta" value="#{juegoBean.respuesta}" decimalPlaces="0" 
+                                       placeholder="?" styleClass="game-input" />
+                        
+                        <p:commandButton value="EJECUTAR" actionListener="#{juegoBean.validar}" 
+                                         update="gameForm:ejercicio gameForm:barraProgreso gameForm:nivelBadge gameForm:txtRespuesta" 
+                                         oncomplete="evaluarRespuesta(xhr, status, args);" 
+                                         styleClass="btn-action" style="width: 100%; margin-top: 25px; height: 60px;"/>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ui-g-12 ui-md-4">
+                <div class="glass-card" style="text-align: center;">
+                    <h3 style="letter-spacing: 3px; opacity: 0.7;">ENERGÍA DEL NÚCLEO</h3>
+                    <p:progressBar id="barraProgreso" value="#{juegoBean.progreso}" labelTemplate="{value}%" 
+                                   style="height: 30px; border-radius: 20px; background: rgba(0,0,0,0.5); border: none; margin: 30px 0;"/>
+                </div>
+            </div>
+        </div>
+    </h:form>
+</h:body>
+</html>
